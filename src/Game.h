@@ -18,6 +18,7 @@ class Game
   void mouseButtonReleased(const sf::Event::MouseButtonReleased* event);
   void keyPressed(const sf::Event::KeyPressed* event);
   void keyReleased(const sf::Event::KeyReleased* event);
+  void CharacterOverlap();
 
  private:
   sf::RenderWindow& window;

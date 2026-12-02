@@ -83,13 +83,15 @@ void Game::dragSprite(sf::Sprite* sprite)
 		
 		sf::Vector2f drag_position = mouse_positionf - drag_offset;
 		sprite->setPosition({drag_position.x, drag_position.y});
+		Astamp->setPosition({ drag_position.x, drag_position.y });
+		Rstamp->setPosition({ drag_position.x, drag_position.y });
 	}
 }
 
 void Game::update(float dt)
 {
 	dragSprite(dragged);
-	
+	CharacterOverlap();
 }
 
 void Game::render()
@@ -140,12 +142,14 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
 			passport_accepted = true;
 			passport_rejected = false;
 			std::cout << "YAAAAAAAAAAAAAAAY";
+			side_menu = false;
 		}
 		else if (Reject->getGlobalBounds().contains(click) && passport->getGlobalBounds().contains(click))
 		{
 			passport_accepted = false;
 			passport_rejected = true;
 			std::cout << "WOOOOOOOOOOOOOO";
+			side_menu = false;
 		}
 	}
 	if (event->button == sf::Mouse::Button::Right)
@@ -188,4 +192,11 @@ void Game::keyReleased(const sf::Event::KeyReleased* event)
 
 }
 
-
+void Game::CharacterOverlap()
+{
+	sf::Vector2f passport_position = passport->getPosition();
+	if (character->getGlobalBounds().contains(passport_position) && passport_accepted == true || passport_rejected == true)
+	{
+		std::cout << "WOOOOOOOOOOOOOO";
+	}
+}
