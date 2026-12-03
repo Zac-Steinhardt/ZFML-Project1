@@ -37,12 +37,14 @@ class Game
   sf::Texture* rsap = new sf::Texture;
   sf::Sprite* background;
   sf::Sprite* dragged = nullptr;
+  sf::Text* Date;
   bool in_menu;
   bool should_accept; 
   bool anima_genetared;
   bool side_menu;
   bool passport_accepted;
   bool passport_rejected;
+  bool is_visible;
   sf::Vector2f drag_offset;
 };
 

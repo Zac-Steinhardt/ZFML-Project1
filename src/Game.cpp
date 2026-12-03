@@ -65,8 +65,8 @@ void Game::newAnima()
 	}
 
 	character->setTexture(anima[anima_index], true);
-	character->setScale({ 2.0,2.0 });
-	character->setPosition(sf::Vector2f(window.getSize().x / 3.5, window.getSize().y / 12));
+	character->setScale({ 1.6,1.6 });
+	character->setPosition(sf::Vector2f(window.getSize().x / 2, window.getSize().y / 12));
 
 	passport->setTexture(passports[passport_index], true);
 	passport->setScale({ 0.2,0.2 });
@@ -137,19 +137,22 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
 		{
 			dragged = passport;
 		}
-		if (Accept->getGlobalBounds().contains(click)&&passport->getGlobalBounds().contains(click))
+		if (side_menu == true)
 		{
-			passport_accepted = true;
-			passport_rejected = false;
-			std::cout << "YAAAAAAAAAAAAAAAY";
-			side_menu = false;
-		}
-		else if (Reject->getGlobalBounds().contains(click) && passport->getGlobalBounds().contains(click))
-		{
-			passport_accepted = false;
-			passport_rejected = true;
-			std::cout << "WOOOOOOOOOOOOOO";
-			side_menu = false;
+			if (Accept->getGlobalBounds().contains(click) && passport->getGlobalBounds().contains(click))
+			{
+				passport_accepted = true;
+				passport_rejected = false;
+				std::cout << "YAAAAAAAAAAAAAAAY";
+				side_menu = false;
+			}
+			else if (Reject->getGlobalBounds().contains(click) && passport->getGlobalBounds().contains(click))
+			{
+				passport_accepted = false;
+				passport_rejected = true;
+				std::cout << "WOOOOOOOOOOOOOO";
+				side_menu = false;
+			}
 		}
 	}
 	if (event->button == sf::Mouse::Button::Right)
@@ -195,8 +198,12 @@ void Game::keyReleased(const sf::Event::KeyReleased* event)
 void Game::CharacterOverlap()
 {
 	sf::Vector2f passport_position = passport->getPosition();
-	if (character->getGlobalBounds().contains(passport_position) && passport_accepted == true || passport_rejected == true)
+	if (character->getGlobalBounds().contains(passport_position) && passport_accepted == true || character->getGlobalBounds().contains(passport_position) && passport_rejected == true)
 	{
-		std::cout << "WOOOOOOOOOOOOOO";
+		passport->setPosition(sf::Vector2f(window.getSize().x / 25, window.getSize().y / 2));
+		passport_accepted = false;
+		passport_rejected = false;
+		newAnima();
+		
 	}
 }
