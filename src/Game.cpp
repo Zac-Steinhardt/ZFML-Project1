@@ -54,6 +54,7 @@ void Game::newAnima()
 {
 	int anima_index = rand() % 4;
 	int passport_index = rand() % 4; 
+	int date_gen = rand() % 100;
 
 	if (anima_index == passport_index)
 	{
@@ -72,6 +73,22 @@ void Game::newAnima()
 	passport->setScale({ 0.2,0.2 });
 	passport->setPosition(sf::Vector2f(window.getSize().x / 25, window.getSize().y / 2));
 	anima_genetared = true;
+	if (date_gen == 0-20)
+	{
+		Date->setString("1978");
+	}
+	else if (date_gen == 21 - 50)
+	{
+		Date->setString("1982");
+	}
+	else if (date_gen == 51 - 90)
+	{
+		Date->setString("1985");
+	}
+	else if (date_gen == 91 - 100)
+	{
+		Date->setString("1974");
+	}
 }
 
 void Game::dragSprite(sf::Sprite* sprite)
